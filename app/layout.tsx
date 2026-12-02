@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { DEFAULT_LOCALE, t } from "@/lib/i18n";
+import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import "@/styles/globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrumentSans.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen bg-[#fcfdf6] font-sans text-[#151814] antialiased">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

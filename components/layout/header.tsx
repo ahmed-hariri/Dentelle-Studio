@@ -138,7 +138,7 @@ export function Header() {
   return (
     <header
       ref={headerRef}
-      className="pointer-events-none fixed top-[16px] left-1/2 z-50 flex w-full -translate-x-1/2 flex-col items-center gap-[12px] md:top-[32px]"
+      className="pointer-events-none absolute top-[16px] left-1/2 z-50 flex w-full -translate-x-1/2 flex-col items-center gap-[12px] md:top-[32px]"
     >
       {/* Top Bar */}
       <div className="pointer-events-auto flex w-full max-w-[1440px] items-center justify-between px-[16px] md:px-[30px] xl:px-[32px]">
