@@ -3,7 +3,13 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 const HERO_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -16,18 +22,40 @@ const ROLL_SPRING = {
 
 /**
  * Full-bleed Dentelle-style hero section with the blue-to-cream gradient,
- * Instrument Serif split display heading, Appointment CTA with concentric dot,
+ * Instrument Serif split display heading, Appointment CTA with circle-to-point hover dot,
  * and the 3D tooth centerpiece.
  */
 export function HeroSection() {
   const [isCtaHovered, setIsCtaHovered] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const toothParallaxY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
+  const smoothScrollProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.5,
+  });
+
+  const toothParallaxY = useTransform(
+    smoothScrollProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [0, -120],
+  );
+  const toothScale = useTransform(
+    smoothScrollProgress,
+    [0, 1],
+    prefersReducedMotion ? [1, 1] : [1, 1.06],
+  );
+  const toothRotateX = useTransform(
+    smoothScrollProgress,
+    [0, 1],
+    prefersReducedMotion ? [0, 0] : [0, 7],
+  );
 
   return (
     <section
@@ -83,7 +111,7 @@ export function HeroSection() {
               href="/contact"
               onMouseEnter={() => setIsCtaHovered(true)}
               onMouseLeave={() => setIsCtaHovered(false)}
-              className="flex items-center justify-center gap-[8px] overflow-hidden rounded-[830px] bg-[#f5f6f3] px-[24px] py-[12px] text-black no-underline transition-colors duration-200 hover:bg-white"
+              className="flex items-center justify-center gap-[8px] overflow-hidden rounded-[830px] bg-[#f5f6f3] px-[24px] py-[12px] text-black no-underline"
             >
               <span className="block h-[24px] overflow-hidden">
                 <motion.span
@@ -103,15 +131,23 @@ export function HeroSection() {
                 </motion.span>
               </span>
 
-              {/* Concentric Circle Dot */}
+              {/* Circle-to-Point Hover Indicator */}
               <span
                 aria-hidden="true"
-                className="relative flex h-[8px] w-[8px] shrink-0 items-center justify-center rounded-full border-[0.8px] border-black"
+                className="relative flex h-[8px] w-[8px] shrink-0 items-center justify-center"
               >
                 <motion.span
-                  animate={{ width: isCtaHovered ? 5 : 8, height: isCtaHovered ? 5 : 8 }}
+                  initial={false}
+                  animate={{
+                    width: isCtaHovered ? 5 : 8,
+                    height: isCtaHovered ? 5 : 8,
+                    borderWidth: isCtaHovered ? 2.5 : 1,
+                    backgroundColor: isCtaHovered
+                      ? "rgba(0, 0, 0, 1)"
+                      : "rgba(0, 0, 0, 0)",
+                  }}
                   transition={ROLL_SPRING}
-                  className="rounded-full border-[0.8px] border-black"
+                  className="block rounded-full border-solid border-black"
                 />
               </span>
             </Link>
@@ -123,11 +159,20 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.95, delay: 0.25, ease: HERO_EASE }}
-          className="relative flex h-[260px] w-full items-center justify-center overflow-visible md:h-auto md:aspect-[1.57798]"
+          style={{ perspective: 1200 }}
+          className="pointer-events-none relative flex h-[260px] w-full items-center justify-center overflow-visible select-none md:h-auto md:aspect-[1.57798]"
         >
           <motion.div
-            style={{ y: toothParallaxY }}
-            className="absolute -top-[50px] -bottom-[50px] left-0 w-full will-change-transform"
+            style={{
+              y: toothParallaxY,
+              scale: toothScale,
+              rotateX: toothRotateX,
+              maskImage:
+                "linear-gradient(to bottom, black 88%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, black 88%, transparent 100%)",
+            }}
+            className="absolute -top-[50px] -bottom-[50px] left-0 w-full origin-center will-change-transform"
           >
             <Image
               src="https://framerusercontent.com/images/ojBQ3cnhjiZmaY9SplG9a69SfMo.png?width=2880&height=2064"
@@ -135,7 +180,7 @@ export function HeroSection() {
               fill
               priority
               sizes="(min-width: 1200px) calc(min(100vw, 1440px) - 64px), (min-width: 810px) calc(min(100vw, 990px) - 64px), calc(min(100vw, 620px) - 32px)"
-              className="object-contain object-center"
+              className="object-contain object-center drop-shadow-[0_24px_48px_rgba(12,52,120,0.16)]"
             />
           </motion.div>
         </motion.div>
