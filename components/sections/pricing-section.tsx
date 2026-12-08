@@ -140,65 +140,141 @@ function PricingCtaButton({ href, label, variant }: PricingCtaButtonProps) {
   );
 }
 
+interface PricingSectionProps {
+  /**
+   * "section" for the homepage split-aligned header;
+   * "hero" for the dedicated /pricing page centered oversized H1 hero.
+   */
+  variant?: "section" | "hero";
+}
+
 /**
- * Dentelle Section 8 ("Pricing"):
- * Transparent two-tier pricing showcase featuring a split-aligned serif header
- * and a unified #f1ebdf rounded-[40px] container pairing Essential Care on warm
- * beige with an elevated black Premium Care card.
+ * Dentelle Section 8 ("Pricing") & `/pricing` Hero:
+ * Transparent two-tier pricing showcase featuring a split-aligned or centered
+ * hero serif header and a unified #f1ebdf rounded-[40px] container pairing
+ * Essential Care on warm beige with an elevated black Premium Care card.
  */
-export function PricingSection() {
+export function PricingSection({ variant = "section" }: PricingSectionProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isHero = variant === "hero";
 
   return (
     <section
       aria-labelledby="pricing-heading"
-      className="relative flex w-full flex-col items-center justify-start overflow-x-clip bg-[#fcfdf6] py-[60px] md:py-[80px] xl:py-[120px]"
+      className={cn(
+        "relative flex w-full flex-col items-center justify-start overflow-x-clip bg-[#fcfdf6]",
+        isHero
+          ? "pt-[136px] pb-[60px] md:pt-[160px] md:pb-[80px] xl:pt-[192px] xl:pb-[120px]"
+          : "py-[60px] md:py-[80px] xl:py-[120px]",
+      )}
     >
-      <div className="flex w-full max-w-[620px] flex-col items-center justify-center gap-[30px] px-[16px] md:max-w-[990px] md:gap-[64px] md:px-[30px] xl:max-w-[1440px] xl:px-[32px]">
+      <div
+        className={cn(
+          "flex w-full max-w-[620px] flex-col items-center justify-center px-[16px] md:max-w-[990px] md:px-[30px] xl:max-w-[1440px] xl:px-[32px]",
+          isHero
+            ? "gap-[60px] md:gap-[80px] xl:gap-[120px]"
+            : "gap-[30px] md:gap-[64px]",
+        )}
+      >
         {/* Header Row */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.85, ease: SECTION_EASE }}
-          className="flex w-full flex-col items-center justify-between gap-[20px] md:flex-row md:items-end"
-        >
-          {/* Left: Eyebrow + Split Normal/Italic Heading */}
-          <div className="flex w-full flex-col items-center justify-start gap-[20px] md:w-[58%] md:items-start">
-            <div className="flex items-center justify-center gap-[4px] md:justify-start">
-              <svg
-                aria-hidden="true"
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                className="h-[14px] w-[14px] shrink-0 text-black"
+        {isHero ? (
+          <div className="flex w-full flex-col items-center justify-center gap-[24px] text-center md:gap-[32px]">
+            <div className="flex w-full flex-col items-center justify-start gap-[20px] md:gap-[24px]">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, ease: SECTION_EASE }}
+                className="flex items-center justify-center gap-[4px]"
               >
-                <path
-                  fill="currentColor"
-                  d="M14 6.458H8.308l4.022-4.022-.766-.766-4.022 4.022V0H6.458v5.692L2.436 1.67l-.766.766 4.022 4.022H0v1.084h5.692L1.67 11.564l.766.766 4.022-4.022V14h1.084V8.308l4.022 4.022.766-.766-4.022-4.022H14z"
-                />
-              </svg>
-              <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
-                Pricing
-              </span>
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  className="h-[14px] w-[14px] shrink-0 text-black"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M14 6.458H8.308l4.022-4.022-.766-.766-4.022 4.022V0H6.458v5.692L2.436 1.67l-.766.766 4.022 4.022H0v1.084h5.692L1.67 11.564l.766.766 4.022-4.022V14h1.084V8.308l4.022 4.022.766-.766-4.022-4.022H14z"
+                  />
+                </svg>
+                <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+                  Pricing
+                </span>
+              </motion.div>
+
+              <motion.h1
+                id="pricing-heading"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.06,
+                  ease: SECTION_EASE,
+                }}
+                className="flex w-full flex-wrap items-center justify-center gap-x-[12px] text-center font-serif text-[64px] leading-[0.857] font-normal tracking-[-0.04em] capitalize text-black md:gap-x-[16px] md:text-[90px] xl:gap-x-[20px] xl:text-[140px]"
+              >
+                <span>Transparent</span>
+                <span className="italic">Pricing</span>
+              </motion.h1>
             </div>
 
-            <h2
-              id="pricing-heading"
-              className="flex w-full flex-col items-center text-center font-serif text-[36px] leading-none font-normal capitalize text-black md:max-w-[363px] md:items-start md:text-left md:text-[42px] xl:text-[64px]"
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.12, ease: SECTION_EASE }}
+              className="w-full max-w-[680px] text-center font-sans text-[18px] leading-[1.4] font-normal text-black xl:text-[20px]"
             >
-              <span>Transparent</span>
-              <span className="italic">Pricing</span>
-            </h2>
+              Every treatment plan comes with clear costs upfront. Here&apos;s
+              what you can expect.
+            </motion.p>
           </div>
+        ) : (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.85, ease: SECTION_EASE }}
+            className="flex w-full flex-col items-center justify-between gap-[20px] md:flex-row md:items-end"
+          >
+            {/* Left: Eyebrow + Split Normal/Italic Heading */}
+            <div className="flex w-full flex-col items-center justify-start gap-[20px] md:w-[58%] md:items-start">
+              <div className="flex items-center justify-center gap-[4px] md:justify-start">
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  className="h-[14px] w-[14px] shrink-0 text-black"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M14 6.458H8.308l4.022-4.022-.766-.766-4.022 4.022V0H6.458v5.692L2.436 1.67l-.766.766 4.022 4.022H0v1.084h5.692L1.67 11.564l.766.766 4.022-4.022V14h1.084V8.308l4.022 4.022.766-.766-4.022-4.022H14z"
+                  />
+                </svg>
+                <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+                  Pricing
+                </span>
+              </div>
 
-          {/* Right: Subtitle */}
-          <p className="w-full text-center font-sans text-[16px] leading-[1.4] font-medium tracking-[-0.03em] text-black md:max-w-[291px] md:text-right xl:text-[20px]">
-            Every treatment plan comes with clear costs upfront. Here&apos;s
-            what you can expect.
-          </p>
-        </motion.div>
+              <h2
+                id="pricing-heading"
+                className="flex w-full flex-col items-center text-center font-serif text-[36px] leading-none font-normal capitalize text-black md:max-w-[363px] md:items-start md:text-left md:text-[42px] xl:text-[64px]"
+              >
+                <span>Transparent</span>
+                <span className="italic">Pricing</span>
+              </h2>
+            </div>
+
+            {/* Right: Subtitle */}
+            <p className="w-full text-center font-sans text-[16px] leading-[1.4] font-medium tracking-[-0.03em] text-black md:max-w-[291px] md:text-right xl:text-[20px]">
+              Every treatment plan comes with clear costs upfront. Here&apos;s
+              what you can expect.
+            </p>
+          </motion.div>
+        )}
 
         {/* Unified Two-Tier Pricing Card Wrapper */}
         <motion.div
