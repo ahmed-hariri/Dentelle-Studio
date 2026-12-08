@@ -1,8 +1,15 @@
 import { Header } from "@/components/layout/header";
 import { AboutSection } from "@/components/sections/about-section";
 import { DentalSolutionSection } from "@/components/sections/dental-solution-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import { HeroSection } from "@/components/sections/hero-section";
+import { InsuranceFinancingSection } from "@/components/sections/insurance-financing-section";
+import { JournalSection } from "@/components/sections/journal-section";
+import { PricingSection } from "@/components/sections/pricing-section";
+import { ProcessSection } from "@/components/sections/process-section";
 import { ServicesSection } from "@/components/sections/services-section";
+import { TeamSection } from "@/components/sections/team-section";
+import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { TransformationsSection } from "@/components/sections/transformations-section";
 
 export default function HomePage() {
@@ -15,6 +22,13 @@ export default function HomePage() {
         <DentalSolutionSection />
         <ServicesSection />
         <TransformationsSection />
+        <ProcessSection />
+        <TeamSection />
+        <PricingSection />
+        <TestimonialsSection />
+        <InsuranceFinancingSection />
+        <FaqSection />
+        <JournalSection />
       </main>
     </div>
   );
