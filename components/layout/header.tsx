@@ -100,14 +100,23 @@ function RollingPillLink({
   );
 }
 
+interface HeaderProps {
+  /**
+   * "light" for dark/photo hero backgrounds (white text & light CTA);
+   * "dark" for light cream backgrounds like /contact (black text & dark CTA).
+   */
+  theme?: "light" | "dark";
+}
+
 /**
  * Floating pill header bar modeled after the Dentelle Oral Clinic layout,
  * featuring the brand wordmark, glassmorphic Menu toggle (+ to —), Contact CTA,
  * and a smooth Framer-animated expandable mega-menu drawer.
  */
-export function Header() {
+export function Header({ theme = "light" }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const isDarkTheme = theme === "dark";
 
   useEffect(() => {
     if (!isOpen) return;
@@ -146,7 +155,10 @@ export function Header() {
         <Link
           href="/"
           aria-label="Smile Signature Home"
-          className="flex shrink-0 items-start text-[#f5f6f3] no-underline transition-opacity hover:opacity-85"
+          className={cn(
+            "flex shrink-0 items-start no-underline transition-opacity hover:opacity-85",
+            isDarkTheme ? "text-black" : "text-[#f5f6f3]",
+          )}
           onClick={() => setIsOpen(false)}
         >
           <span className="font-sans text-[19px] leading-none font-medium tracking-[-0.03em] md:text-[23px]">
@@ -169,7 +181,12 @@ export function Header() {
             aria-controls="site-mega-menu"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             onClick={() => setIsOpen((prev) => !prev)}
-            className="flex cursor-pointer items-center justify-center gap-[4px] rounded-[520px] bg-white/20 px-[20px] py-[10px] backdrop-blur-[16px] transition-colors duration-300 hover:bg-white/25"
+            className={cn(
+              "flex cursor-pointer items-center justify-center gap-[4px] rounded-[520px] px-[20px] py-[10px] backdrop-blur-[16px] transition-colors duration-300",
+              isDarkTheme
+                ? "bg-black/15 hover:bg-black/20"
+                : "bg-white/20 hover:bg-white/25",
+            )}
           >
             <span
               aria-hidden="true"
@@ -179,11 +196,24 @@ export function Header() {
                 initial={false}
                 animate={{ rotate: isOpen ? 0 : 90 }}
                 transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                className="absolute top-1/2 left-1/2 h-[2px] w-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white"
+                className={cn(
+                  "absolute top-1/2 left-1/2 h-[2px] w-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full",
+                  isDarkTheme ? "bg-black" : "bg-white",
+                )}
               />
-              <span className="absolute top-1/2 left-1/2 h-[2px] w-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white" />
+              <span
+                className={cn(
+                  "absolute top-1/2 left-1/2 h-[2px] w-[14px] -translate-x-1/2 -translate-y-1/2 rounded-full",
+                  isDarkTheme ? "bg-black" : "bg-white",
+                )}
+              />
             </span>
-            <span className="font-mono text-[16px] leading-[1.5] font-medium capitalize text-[#f5f6f3]">
+            <span
+              className={cn(
+                "font-mono text-[16px] leading-[1.5] font-medium capitalize",
+                isDarkTheme ? "text-black" : "text-[#f5f6f3]",
+              )}
+            >
               Menu
             </span>
           </button>
@@ -193,8 +223,13 @@ export function Header() {
             href="/contact"
             label="Contact"
             onClick={() => setIsOpen(false)}
-            className="hidden bg-[#f5f6f3] text-black transition-colors duration-300 hover:bg-white lg:flex"
-            textClassName="text-black"
+            className={cn(
+              "hidden transition-colors duration-300 lg:flex",
+              isDarkTheme
+                ? "bg-black text-[#f5f6f3] hover:bg-[#151814]"
+                : "bg-[#f5f6f3] text-black hover:bg-white",
+            )}
+            textClassName={isDarkTheme ? "text-[#f5f6f3]" : "text-black"}
           />
         </div>
       </div>
