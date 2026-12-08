@@ -1,3 +1,4 @@
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { AboutSection } from "@/components/sections/about-section";
 import { DentalSolutionSection } from "@/components/sections/dental-solution-section";
@@ -7,10 +8,12 @@ import { InsuranceFinancingSection } from "@/components/sections/insurance-finan
 import { JournalSection } from "@/components/sections/journal-section";
 import { PricingSection } from "@/components/sections/pricing-section";
 import { ProcessSection } from "@/components/sections/process-section";
+import { ReachUsSection } from "@/components/sections/reach-us-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { TeamSection } from "@/components/sections/team-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { TransformationsSection } from "@/components/sections/transformations-section";
+import { VisitUsSection } from "@/components/sections/visit-us-section";
 
 export default function HomePage() {
   return (
@@ -29,7 +32,10 @@ export default function HomePage() {
         <InsuranceFinancingSection />
         <FaqSection />
         <JournalSection />
+        <ReachUsSection />
+        <VisitUsSection />
       </main>
+      <Footer />
     </div>
   );
 }
