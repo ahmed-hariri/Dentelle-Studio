@@ -18,7 +18,10 @@ const MAIN_PAGES = [
 
 const DETAILS_PAGES = [
   { label: "Transformation Details", href: "/transformation" },
-  { label: "Blog Details", href: "/journal" },
+  {
+    label: "Blog Details",
+    href: "/journal/the-quiet-warning-what-your-teeth-say-about-health",
+  },
 ] as const;
 
 const OPENING_HOURS = [

@@ -4,81 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 
+import { ALL_JOURNAL_ARTICLES } from "@/lib/journal-data";
+
 const SECTION_EASE = [0.22, 1, 0.36, 1] as const;
-
-export interface JournalArticle {
-  id: string;
-  slug: string;
-  title: string;
-  date: string;
-  readTime: string;
-  href: string;
-  image: string;
-}
-
-export const ALL_JOURNAL_ARTICLES: readonly JournalArticle[] = [
-  {
-    id: "quiet-warning",
-    slug: "the-quiet-warning-what-your-teeth-say-about-health",
-    title: "The Quiet Warning: What Your Teeth Say About Health",
-    date: "June 11, 2026",
-    readTime: "5 Min",
-    href: "/journal/the-quiet-warning-what-your-teeth-say-about-health",
-    image:
-      "https://framerusercontent.com/images/pN68wDMGeuTXmQYhhKSM7Ldh4IM.png?width=1312&height=1674",
-  },
-  {
-    id: "beyond-the-brush",
-    slug: "beyond-the-brush-habits-that-secretly-damage-your-smile",
-    title: "Beyond the Brush: Habits That Secretly Damage Your Smile",
-    date: "June 11, 2026",
-    readTime: "5 Min",
-    href: "/journal/beyond-the-brush-habits-that-secretly-damage-your-smile",
-    image:
-      "https://framerusercontent.com/images/3HGzpQpu3GZYigIefku0Tbax8.jpeg?width=2528&height=1686",
-  },
-  {
-    id: "hidden-cost-sugar",
-    slug: "the-hidden-cost-how-sugar-quietly-destroys-your-enamel",
-    title: "The Hidden Cost: How Sugar Quietly Destroys Your Enamel",
-    date: "June 11, 2026",
-    readTime: "5 Min",
-    href: "/journal/the-hidden-cost-how-sugar-quietly-destroys-your-enamel",
-    image:
-      "https://framerusercontent.com/images/HydoWHu5mo7JaTxEdMD3HyOXl0s.jpg?width=2528&height=1686",
-  },
-  {
-    id: "beneath-the-surface",
-    slug: "beneath-the-surface-why-bleeding-gums-deserve-your-attention",
-    title: "Beneath the Surface: Why Bleeding Gums Deserve Your Attention",
-    date: "June 11, 2026",
-    readTime: "5 Min",
-    href: "/journal/beneath-the-surface-why-bleeding-gums-deserve-your-attention",
-    image:
-      "https://framerusercontent.com/images/4Yu11J5h42NYnGFVkNSM4R5vpWY.jpeg?width=2726&height=1536",
-  },
-  {
-    id: "silent-strain",
-    slug: "the-silent-strain-how-stress-shows-up-in-your-mouth",
-    title: "The Silent Strain: How Stress Shows Up in Your Mouth",
-    date: "June 11, 2026",
-    readTime: "5 Min",
-    href: "/journal/the-silent-strain-how-stress-shows-up-in-your-mouth",
-    image:
-      "https://framerusercontent.com/images/7RPPf2fHv1pXYlUHXEnb6utXRsM.png?width=1312&height=1674",
-  },
-  {
-    id: "natures-shield",
-    slug: "nature-s-shield-everyday-foods-that-strengthen-your-teeth-naturally",
-    title:
-      "Nature's Shield: Everyday Foods That Strengthen Your Teeth Naturally",
-    date: "June 11, 2026",
-    readTime: "5 Min",
-    href: "/journal/nature-s-shield-everyday-foods-that-strengthen-your-teeth-naturally",
-    image:
-      "https://framerusercontent.com/images/4eDC0W7693Ir2c29f4TrYe4Nsps.png?width=1312&height=1674",
-  },
-] as const;
 
 /**
  * Dentelle Journal Page (`/journal`):

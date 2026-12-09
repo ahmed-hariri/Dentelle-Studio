@@ -1,8 +1,18 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Calendar, Check, ChevronDown } from "lucide-react";
+import { Calendar, Check } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 const SECTION_EASE = [0.22, 1, 0.36, 1] as const;
@@ -46,7 +56,18 @@ const INITIAL_FORM_STATE: BookingFormState = {
 };
 
 const INPUT_BASE_CLASS =
-  "w-full border border-[#151814]/[0.04] bg-[#f1ebdf] px-[16px] py-[14px] font-sans text-[16px] leading-[1.2] font-medium text-black placeholder:text-[#151814]/48 transition-colors duration-200 focus:border-[#151814]/[0.32] focus:outline-none";
+  "h-auto w-full border border-[#151814]/[0.04] bg-[#f1ebdf] px-[16px] py-[14px] font-sans text-[16px] leading-[1.2] font-medium text-black shadow-none placeholder:text-[#151814]/48 transition-colors duration-200 focus-visible:border-[#151814]/[0.32] focus-visible:ring-0 md:text-[16px]";
+
+const SELECT_TRIGGER_CLASS = cn(
+  INPUT_BASE_CLASS,
+  "cursor-pointer rounded-[140px] border-[#888888]/10 data-[size=default]:h-auto data-[placeholder]:text-[#151814]/48 [&_svg]:size-[16px] [&_svg]:text-[#151814]/64 [&_svg]:opacity-100",
+);
+
+const SELECT_CONTENT_CLASS =
+  "rounded-[20px] border border-[#151814]/10 bg-[#fcfdf6] p-[6px] text-[#151814] shadow-[0_16px_40px_rgba(21,24,20,0.12)]";
+
+const SELECT_ITEM_CLASS =
+  "cursor-pointer rounded-[12px] py-[10px] pr-[36px] pl-[14px] font-sans text-[15px] font-medium text-[#151814] focus:bg-[#f1ebdf] focus:text-black";
 
 /**
  * Dentelle Contact Page Hero & Booking Section (`/contact`):
@@ -208,11 +229,15 @@ export function ContactHeroSection() {
             <div className="flex w-full flex-col items-center gap-[26px]">
               {/* Row 1: Full Name + Phone */}
               <div className="flex w-full flex-col items-center gap-[16px] md:flex-row">
-                <label className="flex w-full flex-1 flex-col items-start gap-[10px]">
-                  <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+                <div className="flex w-full flex-1 flex-col items-start gap-[10px]">
+                  <Label
+                    htmlFor="contact-name"
+                    className="font-sans text-[14px] leading-[1.143] font-normal text-black"
+                  >
                     Full Name*
-                  </span>
-                  <input
+                  </Label>
+                  <Input
+                    id="contact-name"
                     type="text"
                     name="name"
                     required
@@ -221,73 +246,84 @@ export function ContactHeroSection() {
                     placeholder="Enter Your name"
                     className={cn(INPUT_BASE_CLASS, "rounded-[140px]")}
                   />
-                </label>
+                </div>
 
-                <label className="flex w-full flex-1 flex-col items-start gap-[10px]">
-                  <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+                <div className="flex w-full flex-1 flex-col items-start gap-[10px]">
+                  <Label
+                    htmlFor="contact-phone"
+                    className="font-sans text-[14px] leading-[1.143] font-normal text-black"
+                  >
                     Phone*
-                  </span>
-                  <input
+                  </Label>
+                  <Input
+                    id="contact-phone"
                     type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     name="phone"
                     required
                     value={formState.phone}
-                    onChange={(e) => handleFieldChange("phone", e.target.value)}
+                    onChange={(e) =>
+                      handleFieldChange(
+                        "phone",
+                        e.target.value.replace(/\D/g, ""),
+                      )
+                    }
                     placeholder="Enter Your Phone Number"
                     className={cn(INPUT_BASE_CLASS, "rounded-[140px]")}
                   />
-                </label>
+                </div>
               </div>
 
               {/* Row 2: Service Select */}
-              <label className="flex w-full flex-col items-start gap-[10px]">
-                <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+              <div className="flex w-full flex-col items-start gap-[10px]">
+                <Label
+                  htmlFor="contact-service"
+                  className="font-sans text-[14px] leading-[1.143] font-normal text-black"
+                >
                   Service*
-                </span>
-                <div className="relative w-full">
-                  <select
-                    name="service"
-                    required
-                    value={formState.service}
-                    onChange={(e) =>
-                      handleFieldChange("service", e.target.value)
-                    }
-                    className={cn(
-                      INPUT_BASE_CLASS,
-                      "cursor-pointer appearance-none rounded-[140px] border-[#888888]/10 pr-[44px]",
-                      formState.service === ""
-                        ? "text-[#151814]/48"
-                        : "text-black",
-                    )}
+                </Label>
+                <Select
+                  name="service"
+                  required
+                  value={formState.service}
+                  onValueChange={(value) => handleFieldChange("service", value)}
+                >
+                  <SelectTrigger
+                    id="contact-service"
+                    className={SELECT_TRIGGER_CLASS}
                   >
-                    <option value="" disabled>
-                      Select Service
-                    </option>
+                    <SelectValue placeholder="Select Service" />
+                  </SelectTrigger>
+                  <SelectContent
+                    position="popper"
+                    className={SELECT_CONTENT_CLASS}
+                  >
                     {SERVICE_OPTIONS.map((service) => (
-                      <option
+                      <SelectItem
                         key={service}
                         value={service}
-                        className="text-black"
+                        className={SELECT_ITEM_CLASS}
                       >
                         {service}
-                      </option>
+                      </SelectItem>
                     ))}
-                  </select>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 right-[18px] h-[16px] w-[16px] -translate-y-1/2 text-[#151814]/64"
-                  />
-                </div>
-              </label>
+                  </SelectContent>
+                </Select>
+              </div>
 
               {/* Row 3: Date + Time */}
               <div className="flex w-full flex-row items-center gap-[16px]">
-                <label className="flex w-1/2 flex-1 flex-col items-start gap-[10px]">
-                  <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+                <div className="flex w-1/2 flex-1 flex-col items-start gap-[10px]">
+                  <Label
+                    htmlFor="contact-date"
+                    className="font-sans text-[14px] leading-[1.143] font-normal text-black"
+                  >
                     Date*
-                  </span>
+                  </Label>
                   <div className="relative w-full">
-                    <input
+                    <Input
+                      id="contact-date"
                       type="date"
                       name="date"
                       required
@@ -308,51 +344,55 @@ export function ContactHeroSection() {
                       className="pointer-events-none absolute top-1/2 right-[16px] h-[15px] w-[15px] -translate-y-1/2 text-[#151814]/64"
                     />
                   </div>
-                </label>
+                </div>
 
-                <label className="flex w-1/2 flex-1 flex-col items-start gap-[10px]">
-                  <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+                <div className="flex w-1/2 flex-1 flex-col items-start gap-[10px]">
+                  <Label
+                    htmlFor="contact-time"
+                    className="font-sans text-[14px] leading-[1.143] font-normal text-black"
+                  >
                     Time*
-                  </span>
-                  <div className="relative w-full">
-                    <select
-                      name="time"
-                      required
-                      value={formState.time}
-                      onChange={(e) =>
-                        handleFieldChange("time", e.target.value)
-                      }
-                      className={cn(
-                        INPUT_BASE_CLASS,
-                        "cursor-pointer appearance-none rounded-[140px] border-[#888888]/10 pr-[40px]",
-                        formState.time === ""
-                          ? "text-[#151814]/48"
-                          : "text-black",
-                      )}
+                  </Label>
+                  <Select
+                    name="time"
+                    required
+                    value={formState.time}
+                    onValueChange={(value) => handleFieldChange("time", value)}
+                  >
+                    <SelectTrigger
+                      id="contact-time"
+                      className={SELECT_TRIGGER_CLASS}
                     >
-                      <option value="" disabled>
-                        Select Time
-                      </option>
+                      <SelectValue placeholder="Select Time" />
+                    </SelectTrigger>
+                    <SelectContent
+                      position="popper"
+                      className={SELECT_CONTENT_CLASS}
+                    >
                       {TIME_OPTIONS.map((time) => (
-                        <option key={time} value={time} className="text-black">
+                        <SelectItem
+                          key={time}
+                          value={time}
+                          className={SELECT_ITEM_CLASS}
+                        >
                           {time}
-                        </option>
+                        </SelectItem>
                       ))}
-                    </select>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 right-[16px] h-[16px] w-[16px] -translate-y-1/2 text-[#151814]/64"
-                    />
-                  </div>
-                </label>
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
 
               {/* Row 4: Message Textarea */}
-              <label className="flex w-full flex-col items-start gap-[10px]">
-                <span className="font-sans text-[14px] leading-[1.143] font-normal text-black">
+              <div className="flex w-full flex-col items-start gap-[10px]">
+                <Label
+                  htmlFor="contact-message"
+                  className="font-sans text-[14px] leading-[1.143] font-normal text-black"
+                >
                   Message*
-                </span>
-                <textarea
+                </Label>
+                <Textarea
+                  id="contact-message"
                   name="message"
                   required
                   rows={6}
@@ -364,7 +404,7 @@ export function ContactHeroSection() {
                     "min-h-[174px] resize-y rounded-[12px]",
                   )}
                 />
-              </label>
+              </div>
             </div>
 
             {/* Submit CTA + Confirmation Feedback */}
