@@ -157,7 +157,7 @@ export function Header({ theme = "light" }: HeaderProps) {
         {/* Brand Logo */}
         <Link
           href="/"
-          aria-label="Smile Signature Home"
+          aria-label="Dentelle Studio Home"
           className={cn(
             "flex shrink-0 items-start no-underline transition-opacity hover:opacity-85",
             isDarkTheme ? "text-black" : "text-[#f5f6f3]",
@@ -165,7 +165,7 @@ export function Header({ theme = "light" }: HeaderProps) {
           onClick={() => setIsOpen(false)}
         >
           <span className="font-sans text-[19px] leading-none font-medium tracking-[-0.03em] md:text-[23px]">
-            Smile Signature
+            Dentelle Studio
           </span>
           <span
             aria-hidden="true"

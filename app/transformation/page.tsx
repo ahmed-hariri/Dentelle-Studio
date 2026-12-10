@@ -7,7 +7,7 @@ import { TransformationHeroSection } from "@/components/sections/transformation/
 import { VisitUsSection } from "@/components/sections/visit-us-section";
 
 export const metadata: Metadata = {
-  title: "Transformations — Smile Signature",
+  title: "Transformations — Dentelle Studio",
   description:
     "No filters. No retouching. Just honest results from real patients who trusted us with their smile.",
 };

@@ -196,7 +196,7 @@ export function AboutHeroSection() {
             muted
             loop
             playsInline
-            aria-label="Inside Smile Signature modern dental studio"
+            aria-label="Inside Dentelle Studio modern dental studio"
             className="h-full w-full object-cover object-center"
           />
         </motion.div>

@@ -6,7 +6,7 @@ import { PricingSection } from "@/components/sections/pricing-section";
 import { VisitUsSection } from "@/components/sections/visit-us-section";
 
 export const metadata: Metadata = {
-  title: "Pricing — Smile Signature",
+  title: "Pricing — Dentelle Studio",
   description:
     "Every treatment plan comes with clear costs upfront. Here's what you can expect.",
 };

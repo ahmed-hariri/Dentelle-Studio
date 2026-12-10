@@ -5,7 +5,7 @@ import { ContactHeroSection } from "@/components/sections/contact-hero-section";
 import { VisitUsSection } from "@/components/sections/visit-us-section";
 
 export const metadata: Metadata = {
-  title: "Contact — Smile Signature",
+  title: "Contact — Dentelle Studio",
   description:
     "Reserve your appointment online or drop by our studio — whichever works best for you.",
 };

@@ -317,7 +317,7 @@ export function Footer() {
           >
             <Image
               src={FOOTER_LOGO_SRC}
-              alt="Dentelle"
+              alt="Dentelle Studio"
               fill
               sizes="(min-width: 1280px) 1376px, (min-width: 768px) 926px, calc(100vw - 32px)"
               className="object-fill object-center"
@@ -384,7 +384,7 @@ export function Footer() {
               ©2026 All Rights Reserved.
             </p>
             <p className="font-sans text-[14px] leading-[1.4] font-normal text-[#f5f6f3]">
-              Smile Signature Studio
+              Dentelle Studio
             </p>
             <p className="font-sans text-[14px] leading-[1.4] font-normal text-[#f5f6f3]">
               Built With Love

@@ -67,7 +67,7 @@ const COMPARISON_ROWS: readonly ComparisonRow[] = [
 type MobileColumnKey = "studio" | "modern" | "traditional";
 
 const MOBILE_TABS: readonly { key: MobileColumnKey; label: string }[] = [
-  { key: "studio", label: "Smile Signature" },
+  { key: "studio", label: "Dentelle Studio" },
   { key: "modern", label: "Modern Studio" },
   { key: "traditional", label: "Traditional Clinic" },
 ] as const;
@@ -218,7 +218,7 @@ export function ComparisonSection() {
                   scope="col"
                   className="w-[28%] bg-[#f1ebdf] px-[24px] py-[24px] font-serif text-[22px] leading-[1.15] font-normal italic text-black xl:px-[32px] xl:text-[28px]"
                 >
-                  Smile Signature Studio
+                  Dentelle Studio
                 </th>
               </tr>
             </thead>

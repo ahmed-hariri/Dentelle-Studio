@@ -8,7 +8,7 @@ const SECTION_EASE = [0.22, 1, 0.36, 1] as const;
 const STORY_IMAGES = [
   {
     src: "https://framerusercontent.com/images/P4nRhZtnreoARYTOdfSQ3tdpq50.png?width=1400&height=1750",
-    alt: "Calm treatment suite at Smile Signature",
+    alt: "Calm treatment suite at Dentelle Studio",
   },
   {
     src: "https://framerusercontent.com/images/tgTVYMgqkTWaZJxs6ojOqsuzHZI.jpg?width=736&height=920",
@@ -122,7 +122,7 @@ export function StoryStandardsSection() {
 
             <p className="w-full max-w-[440px] text-left font-sans text-[16px] leading-[1.55] font-normal text-[#151814]/72 xl:text-[18px]">
               We&apos;re not just a dental studio — we&apos;re a philosophy, a
-              standard, and a sanctuary for better smiles. Smile Signature is
+              standard, and a sanctuary for better smiles. Dentelle Studio is
               built for people who want to merge gentle care with advanced
               technology, empathy with expertise, and comfort with lasting
               results.

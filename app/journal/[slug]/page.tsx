@@ -27,12 +27,12 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found — Smile Signature",
+      title: "Article Not Found — Dentelle Studio",
     };
   }
 
   return {
-    title: `${article.title} — Smile Signature`,
+    title: `${article.title} — Dentelle Studio`,
     description: article.excerpt,
   };
 }

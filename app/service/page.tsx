@@ -7,7 +7,7 @@ import { ServicesSection } from "@/components/sections/services-section";
 import { VisitUsSection } from "@/components/sections/visit-us-section";
 
 export const metadata: Metadata = {
-  title: "Services — Smile Signature",
+  title: "Services — Dentelle Studio",
   description:
     "From prevention to transformation — every treatment designed around your comfort, your goals, and your long-term health.",
 };

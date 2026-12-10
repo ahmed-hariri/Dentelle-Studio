@@ -5,7 +5,7 @@ import { JournalPageSection } from "@/components/sections/journal-page-section";
 import { VisitUsSection } from "@/components/sections/visit-us-section";
 
 export const metadata: Metadata = {
-  title: "Journal — Smile Signature",
+  title: "Journal — Dentelle Studio",
   description:
     "We care about your smile. Expert advice, practical tips, and the science behind your smile.",
 };

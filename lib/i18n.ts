@@ -12,8 +12,8 @@ type Dictionary = Record<string, string>;
 
 const dictionaries: Record<Locale, Dictionary> = {
   en: {
-    "app.title": "Smile Signature",
-    "app.description": "Modern frontend foundation powered by Next.js",
+    "app.title": "Dentelle Studio",
+    "app.description": "Modern dental studio combining gentle care, advanced technology, and lasting results.",
   },
 };
 
